@@ -73,5 +73,17 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidd
   <p>Loading the form… <a href="https://tomagency.typeform.com/to/tTiwBS">Open it directly</a></p>
   <iframe src="https://form.typeform.com/to/tTiwBS" title="Order now" allow="fullscreen; clipboard-write; autoplay; camera; microphone"></iframe>
 </main>
+<script>
+  // Chuyển ?service=... vào Typeform
+  (function () {
+    var s = new URLSearchParams(location.search).get('service');
+    if (['product', 'motion', 'branding'].indexOf(s) < 0) return;
+    var f = document.querySelector('iframe[title="Order now"]');
+    var tail = '#service=' + s;
+    f.contentWindow.location.replace('https://form.typeform.com/to/tTiwBS' + tail);
+    var link = document.querySelector('a[href*="typeform.com/to/tTiwBS"]');
+    if (link) link.href += tail;
+  })();
+</script>
 </body>
 </html>
