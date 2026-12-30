@@ -26,5 +26,12 @@
 <script src="https://embed.typeform.com/next/embed.js"></script>
 <script src="js/typeform.js"></script>
 <script src="js/cookie-consent.js"></script>
+<script>
+  if (document.referrer.startsWith('https://tom-agency.github.io/about-us/')) {
+    var back = document.querySelector('.art-back');
+    back.href = 'https://tom-agency.github.io/about-us/';
+    back.setAttribute('aria-label', 'Back to about us');
+  }
+</script>
 </body>
 </html>
